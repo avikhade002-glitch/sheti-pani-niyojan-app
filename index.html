@@ -90,7 +90,14 @@ footer{text-align:center;color:#778195;font-size:12px;padding:15px}
   सध्या कोणतीही मोटर कमांड पाठवली जाणार नाही.
 */
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyDsLckm5AqWsWN8RAC6ryAO9XKhSWH67JBtKBv34TWCcnaBzpeb2zzoAGKrmU_69qi/exec";
-function send(action) {
+function testApi() {
+  document.getElementById("apiAction").value = "PING";
+  document.getElementById("apiForm").submit();
+
+  document.getElementById("message").innerText =
+    "API चाचणी पाठवली आहे.";
+}
+ function send(action) {
   document.getElementById("apiAction").value = action;
   document.getElementById("apiForm").submit();
 
