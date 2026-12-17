@@ -149,5 +149,14 @@ function updateAccess() {
 document.getElementById("userName").addEventListener("change", updateAccess);
  
 </script>
+ <iframe name="apiFrame" style="display:none;"></iframe>
+
+<form id="apiForm"
+      method="POST"
+      target="apiFrame"
+      action="https://script.google.com/macros/s/AKfycbyDsLckm5AqWsWN8RAC6ryAO9XKhSWH67JBtKBv34TWCcnaBzpeb2zzoAGKrmU_69qi/exec"
+      style="display:none;">
+  <input type="hidden" name="action" id="apiAction">
+</form>
 </body>
 </html>
