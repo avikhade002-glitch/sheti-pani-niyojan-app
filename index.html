@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>शेती पाणी व्यवस्थापन</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f2f5f9;color:#172033;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#145c43;color:white;padding:22px 18px;
+ border-radius:0 0 22px 22px;
+}
+header h2{margin:0 0 6px}
+header p{margin:0;color:#d5eee3}
+main{padding:16px;max-width:600px;margin:auto}
+.card{
+ background:white;padding:18px;margin-bottom:14px;
+ border-radius:16px;box-shadow:0 3px 14px #0000000b;
+}
+.card h3{margin:0 0 14px;font-size:17px}
+.info{display:flex;justify-content:space-between;
+ padding:10px 0;border-bottom:1px solid #edf0f3}
+.info:last-child{border:0}
+.value{font-weight:bold}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{
+ border:0;border-radius:11px;padding:14px 8px;
+ color:white;background:#1976d2;font-size:14px;
+ font-weight:bold;min-height:52px;
+}
+button:active{opacity:.8}
+.off{background:#d84343}
+.complete{background:#16834b;grid-column:1/-1}
+.wide{grid-column:1/-1}
+button:disabled{opacity:.45}
+#message{font-size:14px;color:#145c43;margin-top:12px}
+footer{text-align:center;color:#778195;font-size:12px;padding:15px}
+</style>
+</head>
+<body>
+
+<header>
+ <h2>शेती पाणी व्यवस्थापन</h2>
+ <p>भिजवण आणि मोटर नियंत्रण</p>
+</header>
+
+<main>
+ <section class="card">
+  <h3>सध्याची भिजवण</h3>
+  <div class="info"><span>भाऊ</span><span class="value" id="brother">लोड होत आहे...</span></div>
+  <div class="info"><span>पूर्ण झालेले तास</span><span class="value" id="done">--</span></div>
+  <div class="info"><span>उरलेले तास</span><span class="value" id="remaining">--</span></div>
+  <div class="info"><span>मोटर स्थिती</span><span class="value" id="motor">--</span></div>
+ </section>
+
+ <section class="card">
+  <h3>मोटर नियंत्रण</h3>
+  <div class="buttons">
+   <button onclick="send('BOTH_ON')">दोन्ही मोटर चालू</button>
+   <button onclick="send('W1_ON')">फक्त विहीर 1 चालू</button>
+   <button onclick="send('W2_ON')">फक्त विहीर 2 चालू</button>
+   <button class="off" onclick="send('BOTH_OFF')">दोन्ही मोटर बंद</button>
+   <button class="complete" onclick="completeWatering()">भिजवण पूर्ण</button>
+  </div>
+  <div id="message">सिस्टमशी जोडणी बाकी आहे.</div>
+ </section>
+</main>
+
+<footer>शेती पाणी व्यवस्थापन • 96 तास नियोजन</footer>
+
+<script>
+/*
+  पुढील टप्प्यात येथे Apps Script API URL टाकायची आहे.
+  सध्या कोणतीही मोटर कमांड पाठवली जाणार नाही.
+*/
+const SCRIPT_URL = "PASTE_APPS_SCRIPT_API_URL_HERE";
+
+function send(action){
+ if(SCRIPT_URL.includes("PASTE_")){
+  document.getElementById("message").innerText =
+   "Apps Script जोडणी बाकी आहे.";
+  return;
+ }
+ document.getElementById("message").innerText =
+  "API जोडणी पूर्ण झाल्यावर हे बटण कार्यरत होईल.";
+}
+
+function completeWatering(){
+ if(SCRIPT_URL.includes("PASTE_")){
+  document.getElementById("message").innerText =
+   "Apps Script जोडणी बाकी आहे.";
+  return;
+ }
+ document.getElementById("message").innerText =
+  "API जोडणी पूर्ण झाल्यावर हे बटण कार्यरत होईल.";
+}
+</script>
+</body>
+</html>
