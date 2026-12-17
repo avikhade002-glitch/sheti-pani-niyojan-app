@@ -98,6 +98,28 @@ function completeWatering(){
  document.getElementById("message").innerText =
   "API जोडणी पूर्ण झाल्यावर हे बटण कार्यरत होईल.";
 }
+ 
+function loadStatus() {
+  const script = document.createElement("script");
+  script.src = SCRIPT_URL + "?api=status&callback=showStatus";
+  script.onerror = function() {
+    document.getElementById("message").innerText =
+      "सिस्टमशी जोडणी झाली नाही. पुन्हा प्रयत्न करा.";
+  };
+  document.body.appendChild(script);
+}
+
+function showStatus(data) {
+  document.getElementById("brother").innerText = data.brother;
+  document.getElementById("done").innerText = data.done;
+  document.getElementById("remaining").innerText = data.remaining;
+  document.getElementById("motor").innerText = data.motor;
+  document.getElementById("message").innerText = "सिस्टम जोडली गेली.";
+}
+
+loadStatus();
+setInterval(loadStatus, 30000);
+ 
 </script>
 </body>
 </html>
