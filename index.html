@@ -90,24 +90,18 @@ footer{text-align:center;color:#778195;font-size:12px;padding:15px}
   सध्या कोणतीही मोटर कमांड पाठवली जाणार नाही.
 */
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyDsLckm5AqWsWN8RAC6ryAO9XKhSWH67JBtKBv34TWCcnaBzpeb2zzoAGKrmU_69qi/exec";
-function send(action){
- if(SCRIPT_URL.includes("PASTE_")){
+function send(action) {
+  document.getElementById("apiAction").value = action;
+  document.getElementById("apiForm").submit();
+
   document.getElementById("message").innerText =
-   "Apps Script जोडणी बाकी आहे.";
-  return;
- }
- document.getElementById("message").innerText =
-  "API जोडणी पूर्ण झाल्यावर हे बटण कार्यरत होईल.";
+    "कमांड पाठवली आहे. स्थिती अपडेट होत आहे.";
+
+  setTimeout(loadStatus, 3000);
 }
 
-function completeWatering(){
- if(SCRIPT_URL.includes("PASTE_")){
-  document.getElementById("message").innerText =
-   "Apps Script जोडणी बाकी आहे.";
-  return;
- }
- document.getElementById("message").innerText =
-  "API जोडणी पूर्ण झाल्यावर हे बटण कार्यरत होईल.";
+function completeWatering() {
+  send("COMPLETE");
 }
  
 function loadStatus() {
