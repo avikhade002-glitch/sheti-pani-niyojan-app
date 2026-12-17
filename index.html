@@ -59,6 +59,17 @@ footer{text-align:center;color:#778195;font-size:12px;padding:15px}
  </section>
 
  <section class="card">
+  
+<div class="info">
+  <span>तुमचे नाव निवडा</span>
+  <select id="userName">
+    <option value="">नाव निवडा</option>
+    <option value="अविनाश">अविनाश</option>
+    <option value="शुभम">शुभम</option>
+    <option value="ओंकार">ओंकार</option>
+  </select>
+</div>
+  
   <h3>मोटर नियंत्रण</h3>
   <div class="buttons">
    <button onclick="send('BOTH_ON')">दोन्ही मोटर चालू</button>
@@ -115,10 +126,27 @@ function showStatus(data) {
   document.getElementById("remaining").innerText = data.remaining;
   document.getElementById("motor").innerText = data.motor;
   document.getElementById("message").innerText = "सिस्टम जोडली गेली.";
+updateAccess();
 }
 
 loadStatus();
 setInterval(loadStatus, 30000);
+ 
+function updateAccess() {
+  const selected = document.getElementById("userName").value;
+  const current = document.getElementById("brother").innerText;
+  const buttons = document.querySelectorAll(".buttons button");
+
+  const isCurrent = selected !== "" && selected === current;
+
+  for (let i = 0; i < 4; i++) {
+    buttons[i].disabled = !isCurrent;
+  }
+
+  buttons[4].disabled = false;
+}
+
+document.getElementById("userName").addEventListener("change", updateAccess);
  
 </script>
 </body>
