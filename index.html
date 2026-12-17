@@ -167,5 +167,84 @@ document.getElementById("userName").addEventListener("change", updateAccess);
       style="display:none;">
   <input type="hidden" name="action" id="apiAction">
 </form>
+ 
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-messaging-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDxay6ULIMVsmh5_pgTbnXeaqaKbeWRjjA",
+  authDomain: "sheti-pani-management.firebaseapp.com",
+  projectId: "sheti-pani-management",
+  storageBucket: "sheti-pani-management.firebasestorage.app",
+  messagingSenderId: "675136829602",
+  appId: "1:675136829602:web:7c46eee06114d77067bffb"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+async function enableNotifications() {
+  const message = document.getElementById("notificationMessage");
+  const name = document.getElementById("userName").value;
+
+  try {
+    if (!name) {
+      message.innerText = "आधी तुमचे नाव निवडा.";
+      return;
+    }
+
+    const permission = await Notification.requestPermission();
+
+    if (permission !== "granted") {
+      message.innerText = "Notification परवानगी मिळाली नाही.";
+      return;
+    }
+
+    const registration = await navigator.serviceWorker.register(
+      "/sheti-pani-niyojan-app/firebase-messaging-sw.js"
+    );
+
+    const messaging = firebase.messaging();
+
+    const token = await messaging.getToken({
+      vapidKey: "BKeSxTUrMsyPrV-qgWvbGFF2XsxwWPYIeEzMfIzxJT6SN2m-LBXhoWzL9IDhquRkxBh_OG-K7ple5qLH00HAEJk",
+      serviceWorkerRegistration: registration
+    });
+
+    if (!token) {
+      throw new Error("Firebase Token मिळाला नाही.");
+    }
+
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = SCRIPT_URL;
+    form.target = "apiFrame";
+    form.style.display = "none";
+
+    const fields = {
+      action: "REGISTER_FCM_TOKEN",
+      name: name,
+      token: token
+    };
+
+    for (const key in fields) {
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = key;
+      input.value = fields[key];
+      form.appendChild(input);
+    }
+
+    document.body.appendChild(form);
+    form.submit();
+    form.remove();
+
+    message.innerText = "Token नोंदणी पाठवली आहे.";
+  } catch (error) {
+    message.innerText = "त्रुटी: " + error.message;
+  }
+}
+</script>
+ 
 </body>
 </html>
